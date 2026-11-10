@@ -2,6 +2,7 @@ import { type GiftRecord } from "../GiftGrid";
 import { unstable_cache } from "next/cache";
 import { airtableRequest } from "./airtable";
 import { GIFTS_CACHE_SECONDS, GIFTS_CACHE_TAG } from "./giftCache";
+import { giftImageBlobPath, listGiftImageBlobs } from "./giftImageBlob";
 import { createImageProxyUrl } from "./imageProxy";
 
 type GiftListPage = {
@@ -42,10 +43,22 @@ async function loadGifts(): Promise<GiftRecord[]> {
         (b.fields["Display Order"] ?? 9999)
     );
 
+  let blobsByPath = new Map<string, { url: string }>();
+
+  try {
+    blobsByPath = await listGiftImageBlobs();
+  } catch (error) {
+    console.error("Could not list synchronized gift images", {
+      message: error instanceof Error ? error.message : "Unknown Blob error",
+    });
+  }
+
   return activeRecords.map((gift) => {
     if (!gift.fields.Image?.[0]?.url) return gift;
 
     const [firstImage, ...otherImages] = gift.fields.Image;
+    const blobPath = giftImageBlobPath(gift.id, firstImage);
+    const stableImageUrl = blobPath ? blobsByPath.get(blobPath)?.url : undefined;
 
     return {
       ...gift,
@@ -54,7 +67,7 @@ async function loadGifts(): Promise<GiftRecord[]> {
         Image: [
           {
             ...firstImage,
-            url: createImageProxyUrl(firstImage.url),
+            url: stableImageUrl ?? createImageProxyUrl(firstImage.url),
           },
           ...otherImages,
         ],

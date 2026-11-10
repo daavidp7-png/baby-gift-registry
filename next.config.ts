@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
         pathname: "/api/image",
       },
     ],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+        pathname: "/gift-images/**",
+      },
+    ],
   },
 };
 

@@ -28,8 +28,11 @@ import PurchaseModal from "./PurchaseModal";
 import ReservationModal from "./ReservationModal";
 
 type AirtableAttachment = {
+  id?: string;
   url: string;
   filename?: string;
+  type?: string;
+  size?: number;
 };
 
 export type GiftRecord = {
