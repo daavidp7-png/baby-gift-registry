@@ -151,6 +151,11 @@ export const translations = {
         reserved: "Reservados",
         purchased: "Comprados",
       },
+      disclosure: {
+        expand: "Expandir sección",
+        collapse: "Contraer sección",
+        searchOpen: "Sección abierta para mostrar las coincidencias",
+      },
       statuses: {
         available: "Disponible",
         reserved: "Reservado",
@@ -487,6 +492,11 @@ export const translations = {
         available: "Disponibles",
         reserved: "Reservats",
         purchased: "Comprats",
+      },
+      disclosure: {
+        expand: "Desplega la secció",
+        collapse: "Plega la secció",
+        searchOpen: "Secció oberta per mostrar les coincidències",
       },
       statuses: {
         available: "Disponible",
@@ -825,6 +835,11 @@ export const translations = {
         available: "Available",
         reserved: "Reserved",
         purchased: "Purchased",
+      },
+      disclosure: {
+        expand: "Expand section",
+        collapse: "Collapse section",
+        searchOpen: "Section open to show search matches",
       },
       statuses: {
         available: "Available",

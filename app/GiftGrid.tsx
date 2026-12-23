@@ -144,6 +144,10 @@ export default function GiftGrid({
   const [recoveryError, setRecoveryError] = useState("");
   const [sort, setSort] = useState<SortOption>("recommended");
   const [searchQuery, setSearchQuery] = useState("");
+  const [expandedGiftSections, setExpandedGiftSections] = useState({
+    Reserved: false,
+    Purchased: false,
+  });
   const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(maximumGiftPrice);
   const previousMaximumGiftPrice = useRef(maximumGiftPrice);
@@ -624,10 +628,11 @@ export default function GiftGrid({
         }))
         .filter((section) => section.gifts.length > 0);
 
+  const searchIsActive = Boolean(normalizeSearchText(searchQuery));
   const priceFilterIsActive = minPrice > 0 || maxPrice < maximumGiftPrice;
   const activeFilterCount =
     (priceFilterIsActive ? 1 : 0) +
-    (normalizeSearchText(searchQuery) ? 1 : 0) +
+    (searchIsActive ? 1 : 0) +
     selectedCategories.size +
     (sort !== "recommended" ? 1 : 0);
 
@@ -1145,23 +1150,8 @@ export default function GiftGrid({
 
       {displayedGifts.length > 0 && (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {giftSections.flatMap((section, sectionIndex) => [
-          !favoritesOnly && section.status && (
-            <h2
-              key={`${section.status}-heading`}
-              id={`gift-section-${section.status.toLowerCase()}`}
-              className={`col-span-full scroll-mt-8 text-lg font-semibold text-[#302b29] sm:text-xl ${
-                sectionIndex === 0 ? "" : "mt-7 sm:mt-10"
-              }`}
-            >
-              {section.status === "Available"
-                  ? t.gifts.sections.available
-                  : section.status === "Reserved"
-                    ? t.gifts.sections.reserved
-                    : t.gifts.sections.purchased}
-            </h2>
-          ),
-          ...section.gifts.map((gift) => {
+        {giftSections.flatMap((section, sectionIndex) => {
+          const cards = section.gifts.map((gift) => {
           const {
             Brand,
             Category,
@@ -1388,8 +1378,80 @@ export default function GiftGrid({
               </div>
             </article>
           );
-          }),
-        ])}
+          });
+
+          const status = section.status;
+          if (!status) return cards;
+
+          const sectionId = `gift-section-${status.toLowerCase()}`;
+          const headingClass = `col-span-full scroll-mt-8 text-lg font-semibold text-[#302b29] sm:text-xl ${
+            sectionIndex === 0 ? "" : "mt-7 sm:mt-10"
+          }`;
+
+          if (status === "Available") {
+            return [
+              <h2 key={sectionId} id={sectionId} className={headingClass}>
+                {t.gifts.sections.available}
+              </h2>,
+              ...cards,
+            ];
+          }
+
+          const title = status === "Reserved" ? t.gifts.sections.reserved : t.gifts.sections.purchased;
+          const expanded = searchIsActive || expandedGiftSections[status];
+          const action = searchIsActive
+            ? t.gifts.disclosure.searchOpen
+            : expanded
+              ? t.gifts.disclosure.collapse
+              : t.gifts.disclosure.expand;
+          const panelId = `${sectionId}-panel`;
+
+          return (
+            <div key={sectionId} className={`col-span-full ${sectionIndex === 0 ? "" : "mt-7 sm:mt-10"}`}>
+              <h2 id={sectionId} className="scroll-mt-8 text-lg font-semibold text-[#302b29] sm:text-xl">
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={panelId}
+                  aria-disabled={searchIsActive || undefined}
+                  onClick={() => {
+                    if (!searchIsActive) {
+                      setExpandedGiftSections((current) => ({ ...current, [status]: !current[status] }));
+                    }
+                  }}
+                  className="flex w-full items-center gap-2 rounded-sm text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#756b67]"
+                >
+                  <span>{title}</span>
+                  <span className="text-sm font-medium text-[#756b67]">({section.gifts.length})</span>
+                  <span className="sr-only"> — {action}</span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className={`size-5 shrink-0 text-[#756b67] transition-transform duration-200 motion-reduce:transition-none ${expanded ? "rotate-180" : ""}`}
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </h2>
+              <div
+                id={panelId}
+                inert={!expanded}
+                className={`grid transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none ${expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <div className="grid gap-5 px-px pt-5 pb-px sm:grid-cols-2 lg:grid-cols-3">
+                    {cards}
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })}
         </div>
       )}
 
