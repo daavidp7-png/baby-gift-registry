@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { translations } from "./i18n/translations";
 
 export const alt = "Lista de regalos de Alina";
 export const size = {
@@ -53,13 +54,13 @@ export default function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            fontSize: 82,
+            fontSize: 70,
             fontWeight: 500,
             letterSpacing: "-3px",
             lineHeight: 1.05,
           }}
         >
-          Bienvenida, Alina
+          {translations.es.home.title}
         </div>
 
         <div
@@ -74,7 +75,7 @@ export default function OpenGraphImage() {
             maxWidth: 760,
           }}
         >
-          Un pequeño espacio creado con amor mientras esperamos tu llegada.
+          {translations.es.home.description}
         </div>
       </div>
     ),

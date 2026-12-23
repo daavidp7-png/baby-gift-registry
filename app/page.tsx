@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import ArrivalCountdown from "./ArrivalCountdown";
+import BirthDetails from "./BirthDetails";
 import { useLanguage } from "./i18n/LanguageProvider";
 
 export default function HomePage() {
@@ -44,7 +44,7 @@ export default function HomePage() {
           {t.home.description}
         </p>
 
-        <ArrivalCountdown />
+        <BirthDetails copy={t.home.birth} />
 
         <button
           type="button"

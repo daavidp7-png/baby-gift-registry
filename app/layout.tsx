@@ -14,11 +14,10 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://alinaperezurrutia.com"),
   title: translations.es.home.title,
-  description: "Un pequeño espacio creado con amor mientras esperamos tu llegada.",
+  description: translations.es.home.description,
   openGraph: {
     title: "Lista de regalos de Alina",
-    description:
-      "Un pequeño espacio creado con amor mientras esperamos tu llegada.",
+    description: translations.es.home.description,
     url: "https://alinaperezurrutia.com",
     type: "website",
   },
