@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+/.alina-photo-originals/
 
 # debug
 npm-debug.log*

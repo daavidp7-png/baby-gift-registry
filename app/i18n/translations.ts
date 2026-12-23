@@ -15,6 +15,15 @@ export const translations = {
     home: {
       title: "Bienvenida, Alina",
       description: "Un pequeño espacio creado con amor.",
+      photos: {
+        label: "Fotos de Alina recién nacida",
+        landscape: "Alina recién nacida en una fotografía horizontal",
+        portrait: "Alina recién nacida en una fotografía vertical",
+        first: "Ver la primera foto",
+        second: "Ver la segunda foto",
+        pause: "Pausar el carrusel",
+        resume: "Reanudar el carrusel",
+      },
       birth: {
         heading: "EL DÍA QUE CAMBIÓ NUESTRAS VIDAS",
         date: "Fecha",
@@ -342,6 +351,15 @@ export const translations = {
     home: {
       title: "Benvinguda, Alina",
       description: "Un petit espai creat amb amor.",
+      photos: {
+        label: "Fotos de l’Alina acabada de néixer",
+        landscape: "L’Alina acabada de néixer en una fotografia horitzontal",
+        portrait: "L’Alina acabada de néixer en una fotografia vertical",
+        first: "Veure la primera foto",
+        second: "Veure la segona foto",
+        pause: "Pausar el carrusel",
+        resume: "Reprendre el carrusel",
+      },
       birth: {
         heading: "EL DIA QUE VA CANVIAR LES NOSTRES VIDES",
         date: "Data",
@@ -672,6 +690,15 @@ export const translations = {
     home: {
       title: "Welcome, Alina",
       description: "A little space created with love.",
+      photos: {
+        label: "Alina’s newborn photos",
+        landscape: "Newborn Alina in a landscape photograph",
+        portrait: "Newborn Alina in a portrait photograph",
+        first: "Show the first photo",
+        second: "Show the second photo",
+        pause: "Pause the carousel",
+        resume: "Resume the carousel",
+      },
       birth: {
         heading: "THE DAY THAT CHANGED OUR LIVES",
         date: "Date",

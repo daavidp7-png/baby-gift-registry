@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
       {
         pathname: "/api/image",
       },
+      { pathname: "/images/alina-newborn-01.webp", search: "" },
+      { pathname: "/images/alina-newborn-02.webp", search: "" },
     ],
     remotePatterns: [
       {
